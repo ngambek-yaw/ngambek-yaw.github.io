@@ -2,7 +2,7 @@
 var delay = 3000;                  // jeda sebelum mengetik (ms)
 var speed = 45;                    // kecepatan ketik (ms per huruf)
 var txt = "Kayaknya omongan yang kemarin yang katanya udah gak ada perasaan di-return deh.";
-var txt2 = "Makanya jangan cantik cantik napa.";
+var txt2 = "Makanya jangan cantik cantik, jangan lucu lucu.";
 var gap = 2000;                    // jeda antara teks 1 dan teks 2 (ms)
 var btnText = "iyaaa";            // tulisan tombol
 var btnLink = "/bearuang/index.html"; // tujuan tombol
