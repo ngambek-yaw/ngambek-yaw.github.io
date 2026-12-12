@@ -1,0 +1,387 @@
+:root {
+  --brown: #a15d30;
+  --brown-shadow: #96562c;
+  --brown-border: #87502b;
+  --tan: #e2a964;
+  --tan-shadow: #d48d42;
+  --tan-border: #bb763a;
+  --bg-color: #fffc98;
+  --ground-color: #298129;
+  --border-width: 0.5vmin;
+  --body-shadow: 47vmin;
+  transform: scale(1.5);
+  overflow: hidden;
+}
+body {
+  --body-shadow-grad: calc((100vh - 50vmin) / 2 + var(--body-shadow));
+  background: #ff9;
+  background: linear-gradient(
+    to bottom,
+    #ff9 0,
+    #ff9 var(--body-shadow-grad),
+    #573800 var(--body-shadow-grad),
+    #573800 100%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.face,
+.ear,
+.body,
+.arm,
+.foot {
+  background: var(--brown);
+  border: var(--border-width) solid var(--brown-border);
+}
+.face,
+.ear,
+.body,
+.arm.left,
+.foot.left {
+  box-shadow: inset 20px -30px 0px -10px var(--brown-shadow);
+}
+.foot.right {
+  box-shadow: inset -20px -30px 0px -10px var(--brown-shadow);
+}
+.arm.left {
+  box-shadow: inset -20px -30px 0px -10px var(--brown-shadow);
+}
+.arm.right {
+  box-shadow: inset 20px 30px 0px -10px var(--brown-shadow);
+}
+
+.muzzle,
+.ear::after,
+.body::after,
+.arm::after,
+.foot::after {
+  background: var(--tan);
+  border: var(--border-width) solid var(--tan-border);
+  box-shadow: inset 10px -15px 0px -10px var(--tan-shadow);
+}
+.foot.right::after {
+  box-shadow: inset -10px -15px 0px -10px var(--tan-shadow);
+}
+.arm.left::after {
+  box-shadow: inset -10px -15px 0px -10px var(--tan-shadow);
+}
+.arm.right::after {
+  box-shadow: inset 10px 15px 0px -10px var(--tan-shadow);
+}
+
+.container {
+  position: relative;
+  width: 50vmin;
+  height: 50vmin;
+}
+
+.container div {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.bear {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transform: rotate(5deg);
+  animation: body-rock 2s infinite ease-in-out;
+  animation-delay: -1s;
+}
+@keyframes body-rock {
+  0% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* Head */
+.head {
+  width: 28vmin;
+  height: 26vmin;
+  top: 0;
+  left: 50%;
+  transform-origin: 50% 90%;
+  animation: head-bob 2s infinite ease-in-out;
+  z-index: 50;
+}
+@keyframes head-bob {
+  0% {
+    transform: translateX(-50%) rotate(-5deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(5deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(-5deg);
+  }
+}
+
+.face {
+  width: 100%;
+  height: 100%;
+  border-radius: 100%;
+}
+
+/* Eyes */
+.eye {
+  width: 3.5vmin;
+  height: 3.5vmin;
+  top: 7vmin;
+  --offset: 7vmin;
+  background: #000;
+  z-index: 100;
+  border-radius: 100%;
+}
+/* Eye shine */
+.eye::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  top: 15%;
+  left: 15%;
+  background: white;
+  border-radius: 100%;
+}
+.eye.left {
+  left: var(--offset);
+}
+.eye.right {
+  right: var(--offset);
+}
+
+/* Ears */
+.ear {
+  width: 9vmin;
+  height: 9vmin;
+  top: -1vmin;
+  --offset: -2vmin;
+  z-index: -10;
+  border-radius: 100%;
+}
+.ear::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  top: 50%;
+  left: 50%;
+
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+}
+.ear.left {
+  left: var(--offset);
+}
+.ear.right {
+  right: var(--offset);
+}
+
+.muzzle {
+  bottom: 3vmin;
+  left: 50%;
+  width: 13vmin;
+  height: 12vmin;
+  transform: translateX(-50%);
+  border-radius: 100%;
+}
+
+.nose {
+  top: 2vmin;
+  left: 50%;
+  width: 4vmin;
+  height: 3vmin;
+  transform: translateX(-50%);
+  background: #000;
+  border-radius: 50% / 40% 40% 60% 60%;
+}
+/* Nose shine */
+.nose::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 25%;
+  height: 20%;
+  top: 15%;
+  left: 15%;
+  background: white;
+  transform: rotate(-15deg);
+  border-radius: 50% / 40% 40% 60% 60%;
+}
+.mouth {
+  top: 4.5vmin;
+  left: 50%;
+  width: 3vmin;
+  height: 3vmin;
+
+  border: solid black;
+  border-width: 0 0 0.3vmin 0.3vmin;
+  border-radius: 0 0 50% 50%;
+}
+.mouth.flip {
+  transform: rotateY(180deg) translateX(100%);
+}
+
+/* Body */
+.body {
+  width: 26vmin;
+  height: 31vmin;
+  top: 18vmin;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% / 60% 60% 40% 40%;
+}
+.body::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 80%;
+  height: 65%;
+  top: 62%;
+  left: 50%;
+
+  border-radius: 50% / 60% 60% 40% 40%;
+  transform: translate(-50%, -50%);
+}
+
+/* Arms */
+.arm {
+  width: 10vmin;
+  height: 18vmin;
+  top: 23vmin;
+  border-radius: 50% / 60% 60% 40% 40%;
+  transform-origin: 50% 10%;
+}
+.arm.left {
+  left: 11vmin;
+  transform: rotate(40deg);
+  animation: arm-swing 2s infinite ease-in-out;
+}
+@keyframes arm-swing {
+  0% {
+    transform: rotate(100deg);
+  }
+  50% {
+    transform: rotate(125deg);
+  }
+  100% {
+    transform: rotate(100deg);
+  }
+}
+
+.arm.right {
+  right: 11vmin;
+  transform: rotate(-55deg);
+  animation: arm-wave 2s infinite ease-in-out;
+}
+.arm::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 5vmin;
+  height: 5vmin;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  border-radius: 100%;
+  border-radius: 50% / 40% 40% 60% 60%;
+}
+@keyframes arm-wave {
+  0% {
+    transform: rotate(-100deg);
+  }
+  50% {
+    transform: rotate(-125deg);
+  }
+  100% {
+    transform: rotate(-100deg);
+  }
+}
+
+/* Feet */
+.foot {
+  width: 13vmin;
+  height: 18vmin;
+  top: 33vmin;
+  border-radius: 100%;
+  transform-origin: 50% 70%;
+}
+.foot::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  top: 47%;
+
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+}
+.foot.left {
+  left: 10vmin;
+  transform: rotate(-55deg);
+  animation: kick-left 2s infinite ease-in-out;
+}
+@keyframes kick-left {
+  0% {
+    transform: rotate(-55deg);
+  }
+  50% {
+    transform: rotate(-45deg);
+  }
+  100% {
+    transform: rotate(-55deg);
+  }
+}
+.foot.left::after {
+  left: 43%;
+}
+.foot.right {
+  right: 10vmin;
+  transform: rotate(55deg);
+  animation: kick-right 2s infinite ease-in-out;
+}
+@keyframes kick-right {
+  0% {
+    transform: rotate(45deg);
+  }
+  50% {
+    transform: rotate(55deg);
+  }
+  100% {
+    transform: rotate(45deg);
+  }
+}
+.foot.right::after {
+  left: 57%;
+}
+
+.body-shadow {
+  background: #0003;
+  background: radial-gradient(
+    ellipse at center,
+    #0008 0,
+    #0003 60%,
+    #0003 100%
+  );
+  width: 45vmin;
+  height: 6vmin;
+
+  top: var(--body-shadow);
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 100%;
+  z-index: -1;
+}
