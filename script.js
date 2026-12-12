@@ -5,7 +5,7 @@ var txt = "Kayaknya omongan kemarin yang katanya udah gak ada perasaan di-return
 var txt2 = "Makanya jangan cantik cantik, jangan lucu lucu, jadi gini deh.";
 var gap = 2000;                    // jeda antara teks 1 dan teks 2 (ms)
 var btnText = "iyaaa";            // tulisan tombol
-var btnLink = "/bearuang/index.html"; // tujuan tombol
+var btnLink = "/beruang/index.html"; // tujuan tombol
 // ==================
 
 var el = document.getElementById("repeat");
