@@ -14,15 +14,14 @@ p {
   letter-spacing: 2.5px;
   text-align: justify;
   text-justify: inter-word;
-
 }
 
 #repeat {
-  	opacity: 1;
-	animation-name: fadeInOpacity;
-	animation-iteration-count: 1;
-	animation-timing-function: ease-in;
-	animation-duration: 5s;
+  opacity: 1;
+  animation-name: fadeInOpacity;
+  animation-iteration-count: 1;
+  animation-timing-function: ease-in;
+  animation-duration: 5s;
 }
 
 #container {
@@ -32,16 +31,12 @@ p {
 }
 
 iframe {
-visibility: hidden;
+  visibility: hidden;
 }
 
 @keyframes fadeInOpacity {
-	0% {
-		opacity: 0;
-	}
-	100% {
-		opacity: 1;
-	}
+  0% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 #btn-wrap {
@@ -69,4 +64,17 @@ visibility: hidden;
 
 #next-btn:hover {
   background: #444;
+}
+
+@media (max-width: 600px) {
+  #container {
+    width: 85%;
+    margin: 6em auto;
+  }
+  p {
+    font-size: 1.15rem;
+  }
+  #next-btn {
+    font-size: 1.05rem;
+  }
 }
